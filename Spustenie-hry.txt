@@ -1,0 +1,44 @@
+Spustenie Platformer AI
+
+1. Nainštaluj Unity Editor vo verzii uvedenej v ProjectSettings/ProjectVersion.txt.
+2. Priprav Ollama s modelom qwen3.5:2b-q4_K_M alebo mistral:7b a AUTOMATIC1111
+   s povoleným API a checkpointom dreamshaper_8. rembg je voliteľný.
+3. Použi Spustit-hru.cmd a v Unity stlač Play v scéne MainMenu.
+
+Spúšťač podporuje nainštalované služby aj už bežiace lokálne API. Na kontrolu
+bez spustenia editora použi Spustit-hru.ps1 -CheckOnly. Voľba -ServicesOnly
+pripraví služby bez otvorenia editora. Pri nedostupnosti AI vie hra použiť
+lokálny plán a náhradnú grafiku.
+
+Predvolené adresy sú Ollama http://127.0.0.1:11434, Stable Diffusion
+http://127.0.0.1:7860 a rembg http://127.0.0.1:7000. Ak máš vlastnú inštaláciu,
+vytvor pri spúšťači súbor Spustit-hru.local.psd1, napríklad
+
+@{
+    UnityEditor = 'D:\Unity\6000.3.5f2\Editor\Unity.exe'
+    OllamaExecutable = 'D:\AI\Ollama\ollama.exe'
+    OllamaModels = 'D:\AI\Ollama\models'
+    OllamaModel = 'qwen3.5:2b-q4_K_M'
+    WebUiRoot = 'D:\AI\stable-diffusion-webui'
+    StableDiffusionCheckpoint = 'dreamshaper_8'
+    RembgUrl = 'off'
+}
+
+Cesty môžu byť relatívne voči projektu. Doplniť možno OllamaUrl,
+StableDiffusionUrl, WebUiPython, StableDiffusionWeights, RembgExecutable,
+RembgModels, HuggingFaceCache a OllamaCpuOnly. DedicatedStableDiffusion
+nastav na $true iba pre vlastný lokálny A1111. Na zdieľanom serveri hra
+preruší klientsku požiadavku a počká na stav frontu. Na vlastnom lokálnom
+serveri môže zrušiť aj generovanie prostredníctvom A1111.
+
+Lokálny konfiguračný súbor patrí ku konkrétnemu počítaču. Kód spúšťača ani
+projekt neobsahujú modelové váhy. Logy automaticky spustených služieb sú
+v priečinku %LOCALAPPDATA%\PlatformerAI\logs.
+
+Dávkový test
+
+V scéne Game zapni Auto Run On Start na komponente AiGenerationTestRunner
+a potom stlač Play. Ollama sa kontroluje pred dávkou. Výstupy nájdeš pod
+GeneratedTestOutputs. summary.csv uvádza zvlášť pripravenosť levelu, počet
+odoslaných požiadaviek, prijaté modelové obrázky a náhrady. V metadata.json
+sú aj konkrétne prompty a zdroje výsledných textúr.
