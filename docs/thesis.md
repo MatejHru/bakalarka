@@ -1,4 +1,4 @@
-# Thesis and defense overview
+# Thesis overview
 
 [Back to the project overview](../README.md)
 
@@ -6,8 +6,6 @@
 
 The prototype accepts a written theme, validates a structured level plan, generates and processes visual assets, and builds the level in Unity. The thesis evaluates generation reliability, output quality, and technical complexity. Its findings highlight the role of validation, post-processing, and procedural fallbacks in keeping levels playable.
 
-The defense presentation covers the motivation, the local HTTP architecture, plan validation, sprite processing, map assembly, and the evaluation. The original thesis experiment and this repository's [later test runs](results.md) are separate evaluations. The old slides describe an earlier model configuration. See the [Windows setup guide](windows-setup.md) for the current configuration.
+The [gallery](results.md) documents the repository's later test runs. See the [Windows setup guide](windows-setup.md) for the current model configuration.
 
-- [Original thesis PDF, with an English abstract near the front](../BP25_Hru%C5%A1ovsk%C3%BD.pdf)
-- [Original Slovak defense slides (PDF)](../Obhajoby%20v0.1.pdf)
-- [Original Slovak defense slides (PowerPoint)](../Obhajoby%20v0.1.pptx)
+[Read the thesis PDF, which includes an English abstract](../BP25_Hru%C5%A1ovsk%C3%BD.pdf).

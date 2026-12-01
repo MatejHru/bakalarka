@@ -31,4 +31,4 @@ The [gallery and test results](docs/results.md) show ten original test themes, t
 
 ## Academic material
 
-The [thesis and defense overview](docs/thesis.md) introduces both documents in English and links to the original files and the thesis's English abstract.
+The [thesis overview](docs/thesis.md) summarizes the research behind the game and links to the thesis PDF, which includes an English abstract.
