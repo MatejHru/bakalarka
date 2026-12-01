@@ -1,30 +1,34 @@
 # Platformer AI
 
-Platformer AI je bakalársky projekt v Unity. Hráč si vyberie obtiažnosť, napíše tému sveta a prejde štyri kapitoly k záverečnej aréne. Po ceste preskakuje prekážky, zbiera predmety a skokom zhora zasahuje nepriateľov. Piata kapitola končí súbojom s bossom.
+Platformer AI is a 2D Unity platformer built as a bachelor's thesis prototype. Choose a difficulty and enter a theme, such as **Clockwork orchard at dawn**. Jump across platforms, collect items, and stomp enemies on your way through four chapters and a final boss arena.
 
-![Hráč na platforme v tretej kapitole sveta Clockwork orchard at dawn](docs/ukazky/clockwork-orchard-hra.png)
+![The player standing on a platform in chapter three of Clockwork orchard at dawn](docs/showcase/clockwork-orchard-gameplay.png)
 
-*Tretia kapitola sveta Clockwork orchard at dawn počas playtestu v Unity.*
+*Chapter three of Clockwork orchard at dawn during a Unity playtest.*
 
-## Ako sa tvorí svet
+## How a theme becomes a level
 
-1. **Ollama** spracuje tému a číslo kapitoly do štruktúrovaného plánu. Plán obsahuje krátky príbeh, opisy pozadia a objektov, parametre nepriateľov a výber typu trasy.
-2. **Unity** zostaví geometriu z procedurálnych pravidiel, typu trasy a seedu. Overí dostupnosť cesty a rozmiestni herné objekty.
-3. **Stable Diffusion cez AUTOMATIC1111** podľa plánu vygeneruje pozadie, terén a grafiku práve použitých objektov. Sprity sa orežú a vyčistia, prípadne cez rembg. Pri nedostupnej službe vie hra použiť lokálny plán a náhradnú grafiku.
-4. **Hra** počas hrania pripravuje ďalšiu kapitolu. Stav sveta, životy, skóre a skin hráča prenáša medzi kapitolami.
+1. **Ollama** turns the theme into a structured plan with visual prompts, enemy parameters, and a route type. The opening plan also includes a short story.
+2. **Unity** builds the geometry using procedural rules, the route type, and a seed. It checks that the route is reachable and places gameplay objects.
+3. **Stable Diffusion**, through AUTOMATIC1111, uses the prompts to generate backgrounds, terrain textures, and sprites. The game crops and cleans up the sprites and can use rembg to remove their backgrounds. Local plans and fallback artwork keep the game playable when the AI services are unavailable.
+4. **The game** prepares the next chapter while you play and carries over your lives, score, and character appearance.
 
-## Spustenie na Windows
+## Run on Windows
 
-1. Otvor priečinok repozitára v **Unity 6000.3.5f2**. Verzia je v [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt).
-2. Pre generovanú grafiku si priprav lokálnu **Ollama** s modelom `qwen3.5:2b-q4_K_M` a **AUTOMATIC1111** s povoleným API a checkpointom `dreamshaper_8`. Rembg je voliteľný. Tieto služby a modelové váhy sa inštalujú samostatne.
-3. Spusť [Spustit-hru.cmd](Spustit-hru.cmd) a v Unity stlač **Play** v scéne `Assets/Scenes/MainMenu.unity`. Scénu môžeš otvoriť aj priamo v editore. Rozšírené nastavenie spúšťača je v [návode](Spustenie-hry.txt).
+1. Install **Unity 6000.3.5f2** and add the repository folder in Unity Hub.
+2. To use AI-generated artwork, set up **Ollama** with `qwen3.5:2b-q4_K_M` and **AUTOMATIC1111** with its API enabled and the `dreamshaper_8` checkpoint. rembg is optional.
+3. Run [the Windows launcher](Spustit-hru.cmd), then press **Play** in `Assets/Scenes/MainMenu.unity`. To play with fallback artwork, you can open the same scene directly in Unity.
 
-**Ovládanie** · `A` / `D` alebo šípky pre pohyb · `Space` pre skok · `Enter` pre začiatok kapitoly · `Esc` pre pauzu alebo návrat počas načítania.
+See the [Windows setup guide](docs/windows-setup.md) for service addresses, launcher options, and custom installation paths.
 
-## Vizuálne výsledky
+**Controls** · `A` / `D` or arrow keys to move · `Space` to jump · `Enter` to start a chapter · `Esc` to pause or go back while loading.
 
-[Galéria a výsledky testovania](docs/vysledky.md) obsahuje desať vygenerovaných tém, dve témy zopakované po opravách a snímky z hrania vrátane ukončenia súboja.
+## Visual results
 
-[![Dve ukážky po opravách s pozadím, terénom, hráčom a nepriateľmi](docs/ukazky/generovanie-po-opravach.jpg)](docs/vysledky.md#ukážky-po-opravách)
+The [gallery and test results](docs/results.md) show ten original test themes, two themes rerun after fixes, and gameplay screenshots including the victory screen.
 
-Pri vlastnom experimente exportuje komponent `AiGenerationTestRunner` do `GeneratedTestOutputs` obrázky, plány, prompty a metriky. Výsledky zaznamenávajú pôvod textúry, použitie náhrady a pripravenosť kapitoly na hranie.
+[![Two themes showing generated backgrounds, terrain, and character sprites](docs/showcase/generation-after-fixes.jpg)](docs/results.md#results-after-the-fixes)
+
+## Academic material
+
+The [thesis and defense overview](docs/thesis.md) introduces both documents in English and links to the original files and the thesis's English abstract.
